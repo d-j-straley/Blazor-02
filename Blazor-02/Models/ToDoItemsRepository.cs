@@ -2,7 +2,13 @@
 {
     public static class ToDoItemsRepository
     {
-        private static readonly List<ToDoItem> toDoItems = new();
+        private static readonly List<ToDoItem> toDoItems = new ()
+        {
+            new ToDoItem { ID = 1, Name = "Item 1", IsCompleted = false },
+            new ToDoItem { ID = 2, Name = "Item 2", IsCompleted = true },
+            new ToDoItem { ID = 3, Name = "Item 3", IsCompleted = false },
+            new ToDoItem { ID = 4, Name = "Item 4", IsCompleted = true }
+        };
 
         public static List<ToDoItem> GetToDoItems() => toDoItems;
 
@@ -40,6 +46,13 @@
             {
                 toDoItems.Remove(toDoItem);
             }
+        }
+
+        public static List<ToDoItem> SearchItems(string itemFilter)
+        {
+            return toDoItems
+                .Where(item => item.Name.Contains(itemFilter, StringComparison.OrdinalIgnoreCase))
+                .ToList();
         }
     }
 }

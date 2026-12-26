@@ -1,7 +1,27 @@
 ﻿@page "/todolist"
 
+
 <h3>To Do</h3>
+<br />
+
+@if (this.items != null && this.items.Count > 0)
+{
+    <ul>
+        @foreach (var item in this.items)
+        {
+            <li @key="item.ID">
+                @item.Name
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p>No items found.</p>
+}
+
 
 @code {
+    private List<ToDoItem> items = ToDoItemsRepository.GetToDoItems();
 
 }

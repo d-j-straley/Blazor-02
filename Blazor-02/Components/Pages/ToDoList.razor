@@ -21,7 +21,9 @@
         @foreach (var item in this.items)
         {
             <li @key="item.ID">
-                @item.Name
+                <div class="mb-2">
+                    <input type="text" class="form-control border-0" @bind-value="item.Name" />  
+                </div>
             </li>
         }
     </ul>

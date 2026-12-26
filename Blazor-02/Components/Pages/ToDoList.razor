@@ -1,8 +1,19 @@
 ﻿@page "/todolist"
-
+@rendermode InteractiveServer
 
 <h3>To Do</h3>
 <br />
+<br/>
+
+<button 
+    type="button" 
+    class="btn btn-primary"
+    @onclick="AddTask">
+    Add Task
+</button> 
+
+<br />
+<br/>
 
 @if (this.items != null && this.items.Count > 0)
 {
@@ -23,5 +34,13 @@ else
 
 @code {
     private List<ToDoItem> items = ToDoItemsRepository.GetToDoItems();
+
+    private void AddTask()
+    {
+        ToDoItemsRepository.AddToDoItem(new ToDoItem { Name = $"Task {items.Count + 1}" });
+        // DJS: This is a simple example of how to refresh the list of items after adding a new task. In a real application, 
+        // // you might want to use StateHasChanged() or other mechanisms to update the UI more efficiently.
+        items = ToDoItemsRepository.GetToDoItems();
+    }
 
 }

@@ -10,7 +10,9 @@
             new ToDoItem { ID = 4, Name = "Item 4", IsCompleted = true }
         };
 
-        public static List<ToDoItem> GetToDoItems() => toDoItems;
+        public static List<ToDoItem> GetToDoItems() => toDoItems.OrderBy(item => item.IsCompleted)
+            .ThenByDescending(item => item.ID)
+            .ToList();
 
         public static ToDoItem? GetToDoItemById(int id)
         {
